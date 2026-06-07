@@ -1,0 +1,15 @@
+Entity Relationship Diagram (ERD) description:
+
+Entities:
+- Product(ProductID PK, ProductName, Category, Quantity, UnitPrice, TotalPrice)
+- Sales(SaleID PK, ProductID FK -> Product.ProductID, SoldQuantity, SoldUnitPrice, SoldTotalPrice, SalesDate)
+- StockStatus(StockStatusID PK, ProductID FK -> Product.ProductID, AvailableQuantity, SoldQuantity, RemainingQuantity)
+- Users(UserID PK, Username, PasswordHash)
+
+Relationships:
+- Product 1 --- * Sales
+- Product 1 --- 1 StockStatus
+
+Cardinalities:
+- Each Sale belongs to one Product.
+- Each Product may have one StockStatus row to track available, sold and remaining quantities.
